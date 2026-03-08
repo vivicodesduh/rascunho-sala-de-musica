@@ -1,0 +1,1473 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Canto do Espírito - Mobile</title>
+    <style>
+        :root {
+            --azul-espirita: #2E5C8A;
+            --azul-claro: #E8F4F8;
+            --dourado: #F5A623;
+            --dourado-claro: #FFF8E7;
+            --verde-esperanca: #7ED321;
+            --rosa-amor: #FF6B9D;
+            --roxo-mediunidade: #9B59B6;
+            --texto: #2C3E50;
+            --fundo: #F0F4F8;
+            --branco: #FFFFFF;
+            --sombra: rgba(46, 92, 138, 0.1);
+            --safe-area-bottom: env(safe-area-inset-bottom, 0px);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            color: var(--texto);
+            min-height: 100vh;
+            overflow-x: hidden;
+            padding-bottom: calc(80px + var(--safe-area-bottom));
+        }
+
+        /* Mobile-first Header */
+        .header {
+            background: var(--branco);
+            box-shadow: 0 2px 10px var(--sombra);
+            padding: 0.8rem 1rem;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 3px solid var(--dourado);
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            color: var(--azul-espirita);
+        }
+
+        .logo-icon {
+            width: 36px;
+            height: 36px;
+            background: linear-gradient(135deg, var(--dourado), var(--azul-espirita));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.1rem;
+            flex-shrink: 0;
+        }
+
+        .nav-buttons {
+            display: flex;
+            gap: 8px;
+        }
+
+        .btn {
+            padding: 10px 16px;
+            border: none;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.2s;
+            font-size: 0.85rem;
+            touch-action: manipulation;
+        }
+
+        .btn-primary {
+            background: var(--azul-espirita);
+            color: white;
+            box-shadow: 0 2px 8px rgba(46, 92, 138, 0.3);
+        }
+
+        .btn-primary:active {
+            transform: scale(0.95);
+            background: #1f4568;
+        }
+
+        .btn-secondary {
+            background: var(--dourado-claro);
+            color: var(--azul-espirita);
+            border: 2px solid var(--dourado);
+        }
+
+        .btn-ghost {
+            background: transparent;
+            color: var(--azul-espirita);
+            padding: 8px 12px;
+        }
+
+        /* Container com espaço pro header fixo */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 80px 12px 100px;
+        }
+
+        /* Search Section Mobile */
+        .search-section {
+            background: var(--branco);
+            padding: 1.2rem;
+            border-radius: 16px;
+            box-shadow: 0 2px 12px var(--sombra);
+            margin-bottom: 1.5rem;
+        }
+
+        .search-section h2 {
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+            color: var(--azul-espirita);
+            line-height: 1.4;
+        }
+
+        .search-bar {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 1rem;
+        }
+
+        .search-input {
+            flex: 1;
+            padding: 14px 18px;
+            border: 2px solid var(--azul-claro);
+            border-radius: 25px;
+            font-size: 16px; /* Prevents zoom on iOS */
+            outline: none;
+            transition: border-color 0.3s;
+            -webkit-appearance: none;
+        }
+
+        .search-input:focus {
+            border-color: var(--azul-espirita);
+        }
+
+        .tags-cloud {
+            display: flex;
+            flex-wrap: nowrap;
+            gap: 8px;
+            margin-top: 1rem;
+            overflow-x: auto;
+            padding-bottom: 8px;
+            -webkit-overflow-scrolling: touch;
+            scrollbar-width: none;
+        }
+
+        .tags-cloud::-webkit-scrollbar {
+            display: none;
+        }
+
+        .tag {
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            border: 2px solid transparent;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+
+        .tag-demografica { background: #E3F2FD; color: #1976D2; border-color: #BBDEFB; }
+        .tag-tematica { background: #F3E5F5; color: #7B1FA2; border-color: #E1BEE7; }
+        .tag-contexto { background: #FFF3E0; color: #E65100; border-color: #FFE0B2; }
+        .tag-ativa { background: var(--dourado); color: white; border-color: var(--dourado); box-shadow: 0 2px 8px rgba(245, 166, 35, 0.4); }
+
+        /* Grid Mobile: 1 coluna por padrão */
+        .music-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 16px;
+        }
+
+        .music-card {
+            background: var(--branco);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 3px 12px var(--sombra);
+            transition: transform 0.2s;
+            cursor: pointer;
+            position: relative;
+            border: 1px solid rgba(0,0,0,0.05);
+        }
+
+        .music-card:active {
+            transform: scale(0.98);
+        }
+
+        .card-header {
+            background: linear-gradient(135deg, var(--azul-espirita), #4A90E2);
+            padding: 1.2rem;
+            color: white;
+            position: relative;
+        }
+
+        .card-region {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: rgba(255,255,255,0.95);
+            color: var(--azul-espirita);
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: bold;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .card-title {
+            font-size: 1.2rem;
+            margin-bottom: 0.4rem;
+            padding-right: 80px;
+        }
+
+        .card-author {
+            opacity: 0.9;
+            font-size: 0.85rem;
+        }
+
+        .card-body {
+            padding: 1.2rem;
+        }
+
+        .card-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-bottom: 0.8rem;
+        }
+
+        .mini-tag {
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-size: 0.75rem;
+            background: var(--azul-claro);
+            color: var(--azul-espirita);
+            font-weight: 600;
+        }
+
+        .card-stats {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: #666;
+            font-size: 0.9rem;
+            margin-top: 0.5rem;
+        }
+
+        .likes {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            color: var(--rosa-amor);
+            font-weight: bold;
+            font-size: 0.95rem;
+        }
+
+        .version-badge {
+            background: var(--dourado-claro);
+            color: var(--dourado);
+            padding: 6px 10px;
+            border-radius: 8px;
+            font-size: 0.75rem;
+            font-weight: bold;
+            margin-top: 0.5rem;
+            display: inline-block;
+            border: 1px solid rgba(245, 166, 35, 0.3);
+        }
+
+        /* Detail View Mobile */
+        .music-detail {
+            background: var(--branco);
+            border-radius: 20px;
+            box-shadow: 0 4px 20px var(--sombra);
+            overflow: hidden;
+            margin: 0 -12px;
+            border-radius: 0;
+        }
+
+        .detail-header {
+            background: linear-gradient(135deg, var(--azul-espirita), #1f4568);
+            color: white;
+            padding: 1.5rem 1.2rem;
+            position: relative;
+        }
+
+        .back-btn {
+            background: rgba(255,255,255,0.2);
+            border: none;
+            color: white;
+            padding: 8px 14px;
+            border-radius: 20px;
+            cursor: pointer;
+            margin-bottom: 1rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 0.9rem;
+            touch-action: manipulation;
+        }
+
+        .detail-title {
+            font-size: 1.4rem;
+            margin-bottom: 0.5rem;
+            line-height: 1.3;
+        }
+
+        .detail-meta {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: 1rem;
+        }
+
+        .meta-item {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            background: rgba(255,255,255,0.2);
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            white-space: nowrap;
+        }
+
+        .player-section {
+            padding: 1.2rem;
+            background: var(--azul-claro);
+        }
+
+        .audio-player {
+            background: var(--branco);
+            padding: 1.2rem;
+            border-radius: 16px;
+            box-shadow: 0 2px 10px var(--sombra);
+            margin-bottom: 1.5rem;
+        }
+
+        .player-controls {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 1rem;
+        }
+
+        .play-btn {
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            background: var(--verde-esperanca);
+            border: none;
+            color: white;
+            font-size: 1.4rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 12px rgba(126, 211, 33, 0.4);
+            flex-shrink: 0;
+            touch-action: manipulation;
+        }
+
+        .play-btn:active {
+            transform: scale(0.9);
+        }
+
+        .progress-bar {
+            flex: 1;
+            height: 6px;
+            background: #e0e0e0;
+            border-radius: 3px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            width: 30%;
+            height: 100%;
+            background: var(--azul-espirita);
+            border-radius: 3px;
+            transition: width 0.3s;
+        }
+
+        .time {
+            font-size: 0.8rem;
+            color: #666;
+            min-width: 40px;
+            text-align: right;
+        }
+
+        .player-buttons {
+            display: flex;
+            gap: 8px;
+            justify-content: center;
+            margin-top: 0.5rem;
+        }
+
+        .player-buttons .btn {
+            padding: 8px 14px;
+            font-size: 0.8rem;
+        }
+
+        .region-warning {
+            text-align: center;
+            margin: 1rem 0;
+            color: #666;
+            font-size: 0.9rem;
+            background: rgba(255,255,255,0.6);
+            padding: 10px;
+            border-radius: 10px;
+        }
+
+        .region-warning a {
+            color: var(--azul-espirita);
+            text-decoration: underline;
+            font-weight: 600;
+        }
+
+        /* Tabs Mobile - Scroll horizontal */
+        .tabs {
+            display: flex;
+            gap: 0;
+            border-bottom: 2px solid var(--azul-claro);
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+            scrollbar-width: none;
+        }
+
+        .tabs::-webkit-scrollbar {
+            display: none;
+        }
+
+        .tab {
+            padding: 1rem 1.2rem;
+            border: none;
+            background: none;
+            cursor: pointer;
+            font-weight: 600;
+            color: #666;
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s;
+            white-space: nowrap;
+            font-size: 0.9rem;
+            flex-shrink: 0;
+            touch-action: manipulation;
+        }
+
+        .tab.active {
+            color: var(--azul-espirita);
+            border-bottom-color: var(--dourado);
+        }
+
+        .tab-content {
+            padding: 1.2rem;
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.3s;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .letra-box {
+            background: #FFFEF0;
+            padding: 1.5rem;
+            border-radius: 12px;
+            border-left: 4px solid var(--dourado);
+            font-size: 1.05rem;
+            line-height: 2;
+            white-space: pre-line;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .cifra-box {
+            background: #1e1e1e;
+            color: #7ED321;
+            padding: 1.2rem;
+            border-radius: 12px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.95rem;
+            line-height: 1.8;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .video-box {
+            background: #000;
+            aspect-ratio: 16/9;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .play-overlay {
+            width: 60px;
+            height: 60px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            backdrop-filter: blur(4px);
+        }
+
+        .video-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .video-thumb {
+            height: 100px;
+            background: #333;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: rgba(255,255,255,0.8);
+            font-size: 0.75rem;
+            text-align: center;
+            padding: 5px;
+        }
+
+        .instrucoes-box {
+            background: white;
+            padding: 1.2rem;
+            border-radius: 12px;
+            border: 2px dashed var(--dourado);
+        }
+
+        .instrucoes-box h3 {
+            color: var(--azul-espirita);
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+        }
+
+        .batida-visual {
+            background: var(--azul-claro);
+            padding: 1.2rem;
+            border-radius: 12px;
+            text-align: center;
+            margin-top: 1rem;
+            font-family: monospace;
+            font-size: 1.1rem;
+            letter-spacing: 2px;
+            overflow-x: auto;
+        }
+
+        .detail-actions {
+            padding: 1.2rem;
+            background: #FAFAFA;
+            border-top: 1px solid #eee;
+            display: flex;
+            gap: 8px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .detail-actions .btn {
+            flex: 1;
+            min-width: 100px;
+            padding: 12px;
+            font-size: 0.9rem;
+        }
+
+        /* Upload Form Mobile */
+        .upload-form {
+            background: var(--branco);
+            padding: 1.2rem;
+            border-radius: 16px;
+            box-shadow: 0 2px 12px var(--sombra);
+        }
+
+        .upload-form h2 {
+            color: var(--azul-espirita);
+            margin-bottom: 1.5rem;
+            text-align: center;
+            font-size: 1.2rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.2rem;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--azul-espirita);
+            font-size: 0.95rem;
+        }
+
+        .form-input, .form-textarea, .form-select {
+            width: 100%;
+            padding: 14px;
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            font-size: 16px; /* Prevents iOS zoom */
+            transition: border-color 0.3s;
+            -webkit-appearance: none;
+        }
+
+        .form-input:focus, .form-textarea:focus, .form-select:focus {
+            outline: none;
+            border-color: var(--azul-espirita);
+        }
+
+        .form-textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        .file-upload {
+            border: 3px dashed var(--azul-claro);
+            border-radius: 12px;
+            padding: 1.5rem 1rem;
+            text-align: center;
+            background: #FAFAFA;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .file-upload:active {
+            background: var(--azul-claro);
+            border-color: var(--azul-espirita);
+        }
+
+        .file-upload-icon {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .file-upload-text {
+            font-size: 0.9rem;
+            color: #666;
+            margin-top: 0.5rem;
+        }
+
+        .tag-selector {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 0.5rem;
+        }
+
+        .tag-option {
+            padding: 10px 16px;
+            border: 2px solid #e0e0e0;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: all 0.2s;
+            background: white;
+            touch-action: manipulation;
+        }
+
+        .tag-option.selected {
+            background: var(--azul-espirita);
+            color: white;
+            border-color: var(--azul-espirita);
+        }
+
+        .tag-option:active {
+            transform: scale(0.95);
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1rem;
+        }
+
+        .moderacao-warning {
+            background: var(--dourado-claro);
+            padding: 1rem;
+            border-radius: 10px;
+            margin-bottom: 1.5rem;
+            font-size: 0.85rem;
+            line-height: 1.5;
+            border-left: 4px solid var(--dourado);
+        }
+
+        /* Profile Mobile */
+        .profile-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+        }
+
+        .profile-card {
+            background: var(--branco);
+            padding: 1.5rem;
+            border-radius: 16px;
+            box-shadow: 0 2px 12px var(--sombra);
+            text-align: center;
+        }
+
+        .profile-avatar {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--azul-espirita), var(--dourado));
+            border-radius: 50%;
+            margin: 0 auto 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 2rem;
+        }
+
+        .profile-card h3 {
+            font-size: 1.2rem;
+            margin-bottom: 0.3rem;
+        }
+
+        .profile-card p {
+            color: #666;
+            font-size: 0.85rem;
+        }
+
+        .profile-stats {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-top: 1.5rem;
+        }
+
+        .stat-box {
+            background: #f8f9fa;
+            padding: 12px;
+            border-radius: 10px;
+        }
+
+        .stat-number {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: var(--azul-espirita);
+        }
+
+        .stat-label {
+            font-size: 0.75rem;
+            color: #666;
+            margin-top: 4px;
+        }
+
+        /* Moderacao Mobile */
+        .moderacao-list {
+            background: var(--branco);
+            border-radius: 16px;
+            box-shadow: 0 2px 12px var(--sombra);
+            overflow: hidden;
+        }
+
+        .moderacao-item {
+            padding: 1.2rem;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            transition: background 0.3s;
+        }
+
+        .moderacao-item:active {
+            background: #f8f9fa;
+        }
+
+        .moderacao-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+        }
+
+        .moderacao-title {
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 0.3rem;
+            padding-right: 10px;
+        }
+
+        .moderacao-author {
+            font-size: 0.8rem;
+            color: #666;
+        }
+
+        .status-pendente {
+            background: #FFF3E0;
+            color: #EF6C00;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 0.7rem;
+            font-weight: bold;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+
+        .mod-actions {
+            display: flex;
+            gap: 10px;
+            width: 100%;
+        }
+
+        .btn-approve, .btn-reject {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 0.9rem;
+            touch-action: manipulation;
+        }
+
+        .btn-approve {
+            background: var(--verde-esperanca);
+            color: white;
+        }
+
+        .btn-reject {
+            background: #e74c3c;
+            color: white;
+        }
+
+        .btn-approve:active, .btn-reject:active {
+            opacity: 0.8;
+            transform: scale(0.98);
+        }
+
+        /* Bottom Nav Mobile */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: var(--branco);
+            box-shadow: 0 -2px 10px var(--sombra);
+            display: flex;
+            justify-content: space-around;
+            padding: 8px 0 calc(12px + var(--safe-area-bottom));
+            z-index: 1000;
+            border-top: 3px solid var(--dourado);
+        }
+
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+            color: #666;
+            text-decoration: none;
+            font-size: 0.7rem;
+            cursor: pointer;
+            padding: 8px 12px;
+            border-radius: 12px;
+            transition: all 0.2s;
+            flex: 1;
+            max-width: 80px;
+            touch-action: manipulation;
+        }
+
+        .nav-item.active {
+            color: var(--azul-espirita);
+            background: var(--azul-claro);
+        }
+
+        .nav-icon {
+            font-size: 1.4rem;
+            line-height: 1;
+        }
+
+        .badge-new {
+            position: absolute;
+            top: 0;
+            right: 0;
+            background: red;
+            color: white;
+            border-radius: 50%;
+            width: 18px;
+            height: 18px;
+            font-size: 0.65rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+
+        /* Desktop improvements */
+        @media (min-width: 768px) {
+            .container {
+                padding: 100px 20px 80px;
+            }
+
+            .music-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .profile-grid {
+                grid-template-columns: 300px 1fr;
+            }
+
+            .music-detail {
+                margin: 0;
+                border-radius: 20px;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .moderacao-item {
+                flex-direction: row;
+                align-items: center;
+            }
+
+            .mod-actions {
+                width: auto;
+            }
+
+            .nav-item {
+                max-width: 100px;
+                padding: 10px 20px;
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .music-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        /* Utilitários */
+        .hidden { display: none !important; }
+        
+        .screen {
+            display: none;
+        }
+        
+        .screen.active {
+            display: block;
+            animation: fadeIn 0.3s;
+        }
+
+        /* Touch feedback */
+        button, .tag, .music-card, .nav-item {
+            -webkit-touch-callout: none;
+            -webkit-user-select: none;
+            user-select: none;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <div class="logo">
+                <div class="logo-icon">☮️</div>
+                <span>Canto do Espírito</span>
+            </div>
+            <div class="nav-buttons">
+                <button class="btn btn-ghost" onclick="showScreen('profile')">👤</button>
+                <button class="btn btn-primary" onclick="showScreen('upload')">⬆️</button>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        
+        <!-- TELA 1: FEED -->
+        <div id="screen-feed" class="screen active">
+            <div class="search-section">
+                <h2>Descubra a riqueza do canto espírita brasileiro</h2>
+                <div class="search-bar">
+                    <input type="text" class="search-input" placeholder="Buscar música, região, tema..." id="searchInput">
+                    <button class="btn btn-primary" onclick="filterMusic()">🔍</button>
+                </div>
+                
+                <div style="font-weight: 600; color: var(--azul-espirita); font-size: 0.9rem; margin-bottom: 0.5rem;">Filtrar por:</div>
+                <div class="tags-cloud">
+                    <span class="tag tag-demografica" onclick="toggleTag(this)">#infancia</span>
+                    <span class="tag tag-demografica" onclick="toggleTag(this)">#mocidade</span>
+                    <span class="tag tag-demografica" onclick="toggleTag(this)">#idosos</span>
+                    <span class="tag tag-contexto" onclick="toggleTag(this)">#esde</span>
+                    <span class="tag tag-contexto" onclick="toggleTag(this)">#mediunidade</span>
+                    <span class="tag tag-contexto" onclick="toggleTag(this)">#integracao</span>
+                    <span class="tag tag-contexto" onclick="toggleTag(this)">#quebra-gelo</span>
+                    <span class="tag tag-tematica" onclick="toggleTag(this)">#reencarnacao</span>
+                    <span class="tag tag-tematica" onclick="toggleTag(this)">#perispirito</span>
+                    <span class="tag tag-tematica" onclick="toggleTag(this)">#evangelho</span>
+                </div>
+            </div>
+
+            <div class="music-grid" id="musicGrid">
+                <!-- Cards via JS -->
+            </div>
+        </div>
+
+        <!-- TELA 2: DETALHE -->
+        <div id="screen-detail" class="screen">
+            <div class="music-detail">
+                <div class="detail-header">
+                    <button class="back-btn" onclick="showScreen('feed')">← Voltar</button>
+                    <h1 class="detail-title">Passei por Aqui</h1>
+                    <div style="opacity: 0.9; font-size: 0.9rem;">Autor: Chico Xavier / Waldo Vieira</div>
+                    
+                    <div class="detail-meta">
+                        <div class="meta-item">📍 Distrito Federal</div>
+                        <div class="meta-item">⭐ 128 curtidas</div>
+                    </div>
+                </div>
+
+                <div class="player-section">
+                    <div class="audio-player">
+                        <div class="player-controls">
+                            <button class="play-btn" onclick="togglePlay(this)">▶</button>
+                            <div class="progress-bar">
+                                <div class="progress-fill"></div>
+                            </div>
+                            <span class="time">1:12</span>
+                        </div>
+                        <div class="player-buttons">
+                            <button class="btn btn-secondary">⏮</button>
+                            <button class="btn btn-secondary">⏭</button>
+                            <button class="btn btn-secondary">🔁</button>
+                        </div>
+                    </div>
+
+                    <div class="region-warning">
+                        🌎 Esta é uma das <strong>3 versões regionais</strong>. 
+                        <a href="#" onclick="alert('Ver versões: SC (Ritmo lento) e AM (Toque regional)')">
+                            Comparar versões
+                        </a>
+                    </div>
+                </div>
+
+                <div class="tabs">
+                    <button class="tab active" onclick="showTab('letra')">📝 Letra</button>
+                    <button class="tab" onclick="showTab('cifra')">🎸 Cifra</button>
+                    <button class="tab" onclick="showTab('video')">🎥 Vídeo</button>
+                    <button class="tab" onclick="showTab('batida')">🥁 Ritmo</button>
+                </div>
+
+                <div id="tab-letra" class="tab-content active">
+                    <div class="letra-box">
+Passei por aqui, deixando flores
+E cantando versos de amor
+Passei por aqui, entrei pelas portas
+Que se abrem para a luz
+
+[Refrão]
+Passei, passei, mas voltarei
+Em outra forma, em outro dia
+                    </div>
+                    <button class="btn btn-secondary" style="width: 100%; margin-top: 1rem;" onclick="alert('Letra copiada!')">
+                        📋 Copiar Letra
+                    </button>
+                </div>
+
+                <div id="tab-cifra" class="tab-content">
+                    <div class="cifra-box">
+[Intro] G D Em C
+
+G             D
+Passei por aqui...
+Em            C
+E cantando...
+                    </div>
+                </div>
+
+                <div id="tab-video" class="tab-content">
+                    <div class="video-box">
+                        <div class="play-overlay">▶</div>
+                        <div style="position: absolute; bottom: 20px; text-align: center; font-size: 0.9rem;">
+                            Toque da Versão DF<br>
+                            <small>Prof. João - C.E. Luz e Amor</small>
+                        </div>
+                    </div>
+                    <div class="video-grid">
+                        <div class="video-thumb">Dança DF</div>
+                        <div class="video-thumb">Versão SC</div>
+                    </div>
+                </div>
+
+                <div id="tab-batida" class="tab-content">
+                    <div class="instrucoes-box">
+                        <h3>🥁 Ritmo Específico (Centro-Oeste)</h3>
+                        <p style="font-size: 0.95rem; line-height: 1.6; margin-bottom: 1rem;">
+                            Ritmo andante, compassado. Batida suave com dedilhado nos acordes maiores. 
+                            Pausa dramática antes do refrão.
+                        </p>
+                        <div class="batida-visual">
+                            ↓ • ↑ • ↓ ↓ ↑ •
+                        </div>
+                        <div style="margin-top: 1rem; background: #f0f8ff; padding: 1rem; border-radius: 8px; font-size: 0.9rem;">
+                            <strong>💡 Dica:</strong> Tocar após o passe, com todos em círculo.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="detail-actions">
+                    <button class="btn btn-primary" style="background: #e74c3c;" onclick="toggleLike(this)">
+                        ❤️ 128
+                    </button>
+                    <button class="btn btn-secondary" onclick="alert('Salvo!')">
+                        ⭐ Fav
+                    </button>
+                    <button class="btn btn-secondary" onclick="alert('Compartilhar')">
+                        🔗
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- TELA 3: UPLOAD -->
+        <div id="screen-upload" class="screen">
+            <div class="upload-form">
+                <h2>🎵 Compartilhe sua Cultura</h2>
+                
+                <div class="form-group">
+                    <label class="form-label">Título da Música</label>
+                    <input type="text" class="form-input" placeholder="Ex: Vinhetas de Amor">
+                </div>
+
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label class="form-label">Região</label>
+                        <select class="form-select">
+                            <option>Selecione...</option>
+                            <option>DF</option>
+                            <option>SC</option>
+                            <option>AM</option>
+                            <option>SP</option>
+                            <option>CE</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Centro Espírita</label>
+                        <input type="text" class="form-input" placeholder="Nome do Centro">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">🎵 Áudio (MP3)</label>
+                    <div class="file-upload" onclick="alert('Selecionar áudio')">
+                        <div class="file-upload-icon">🎵</div>
+                        <div>Toque para enviar áudio</div>
+                        <div class="file-upload-text">MP3, WAV até 20MB</div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">🎥 Vídeo de Instrução (opcional)</label>
+                    <div class="file-upload" style="border-color: var(--rosa-amor); background: #FFF5F7;" onclick="alert('Selecionar vídeo')">
+                        <div class="file-upload-icon">🎥</div>
+                        <div>Adicionar vídeo explicativo</div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Letra</label>
+                    <textarea class="form-textarea" placeholder="Cole aqui a letra..."></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Cifra</label>
+                    <textarea class="form-textarea" style="font-family: monospace;" placeholder="G             D..."></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Batida/Ritmo Regional</label>
+                    <input type="text" class="form-input" placeholder="↓ • ↑ • (compassado)">
+                    <textarea class="form-textarea" style="margin-top: 0.5rem; min-height: 80px;" placeholder="Explique as particularidades..."></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Tags</label>
+                    <div class="tag-selector">
+                        <span class="tag-option" onclick="toggleSelect(this)">#infancia</span>
+                        <span class="tag-option" onclick="toggleSelect(this)">#mocidade</span>
+                        <span class="tag-option" onclick="toggleSelect(this)">#esde</span>
+                        <span class="tag-option" onclick="toggleSelect(this)">#mediunidade</span>
+                        <span class="tag-option" onclick="toggleSelect(this)">#reencarnacao</span>
+                    </div>
+                </div>
+
+                <div class="moderacao-warning">
+                    <strong>⚠️ Moderação:</strong> Sua contribuição será revisada antes de ser publicada para garantir qualidade e respeito à doutrina.
+                </div>
+
+                <button class="btn btn-primary" style="width: 100%; padding: 16px; font-size: 1rem;" onclick="submitMusic()">
+                    📤 Enviar para Moderação
+                </button>
+            </div>
+        </div>
+
+        <!-- TELA 4: PERFIL -->
+        <div id="screen-profile" class="screen">
+            <div class="profile-grid">
+                <div class="profile-card">
+                    <div class="profile-avatar">👤</div>
+                    <h3>Maria Silva</h3>
+                    <p>C.E. Allan Kardec - DF</p>
+                    
+                    <div class="profile-stats">
+                        <div class="stat-box">
+                            <div class="stat-number">12</div>
+                            <div class="stat-label">Contribuições</div>
+                        </div>
+                        <div class="stat-box">
+                            <div class="stat-number">8</div>
+                            <div class="stat-label">Aprovadas</div>
+                        </div>
+                    </div>
+
+                    <button class="btn btn-secondary" style="width: 100%; margin-top: 1rem;" onclick="showScreen('moderacao')">
+                        🔍 Moderar (3)
+                    </button>
+                </div>
+
+                <div>
+                    <h2 style="margin-bottom: 1rem; color: var(--azul-espirita); font-size: 1.2rem;">⭐ Favoritos</h2>
+                    <div class="music-grid" id="favoritesGrid"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- TELA 5: MODERAÇÃO -->
+        <div id="screen-moderacao" class="screen">
+            <div style="background: var(--branco); padding: 1.2rem; border-radius: 16px; box-shadow: 0 2px 12px var(--sombra); margin-bottom: 1.5rem;">
+                <h2 style="color: var(--azul-espirita); font-size: 1.2rem; margin-bottom: 0.5rem;">🔍 Moderação</h2>
+                <p style="font-size: 0.85rem; color: #666;">
+                    Região: <strong>Centro-Oeste</strong> | 3 pendentes
+                </p>
+            </div>
+
+            <div class="moderacao-list">
+                <div class="moderacao-item">
+                    <div style="flex: 1;">
+                        <div class="moderacao-title">Oração de São Francisco (Sertanejo)</div>
+                        <div class="moderacao-author">João Carlos - C.E. Uberaba (DF)</div>
+                        <div style="margin-top: 8px;">
+                            <span class="mini-tag">#integracao</span>
+                            <span class="mini-tag">#evangelho</span>
+                        </div>
+                    </div>
+                    <div style="display: flex; gap: 10px; width: 100%;">
+                        <button class="btn-approve" onclick="approveItem(this)">✓ Aprovar</button>
+                        <button class="btn-reject" onclick="rejectItem(this)">✗ Rejeitar</button>
+                    </div>
+                </div>
+
+                <div class="moderacao-item">
+                    <div style="flex: 1;">
+                        <div class="moderacao-title">Cântico da Mocidade - Tropical</div>
+                        <div class="moderacao-author">Ana Paula - C.E. Bezerra (GO)</div>
+                        <div style="margin-top: 8px;">
+                            <span class="mini-tag">#mocidade</span>
+                            <span class="mini-tag">#esde</span>
+                        </div>
+                    </div>
+                    <div style="display: flex; gap: 10px; width: 100%;">
+                        <button class="btn-approve" onclick="approveItem(this)">✓ Aprovar</button>
+                        <button class="btn-reject" onclick="rejectItem(this)">✗ Rejeitar</button>
+                    </div>
+                </div>
+
+                <div class="moderacao-item">
+                    <div style="flex: 1;">
+                        <div class="moderacao-title">Batida do Pandeiro (Estilo Manaus)</div>
+                        <div class="moderacao-author">Carlos - C.E. Amigo (AM)</div>
+                        <div style="margin-top: 8px;">
+                            <span class="mini-tag">#quebra-gelo</span>
+                        </div>
+                    </div>
+                    <div style="display: flex; gap: 10px; width: 100%;">
+                        <button class="btn-approve" onclick="approveItem(this)">✓ Aprovar</button>
+                        <button class="btn-reject" onclick="rejectItem(this)">✗ Rejeitar</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Bottom Nav -->
+    <nav class="bottom-nav">
+        <div class="nav-item active" onclick="showScreen('feed')">
+            <span class="nav-icon">🏠</span>
+            <span>Início</span>
+        </div>
+        <div class="nav-item" onclick="showScreen('upload')">
+            <span class="nav-icon">⬆️</span>
+            <span>Enviar</span>
+        </div>
+        <div class="nav-item" onclick="showScreen('profile')">
+            <span class="nav-icon">👤</span>
+            <span>Perfil</span>
+        </div>
+        <div class="nav-item" style="position: relative;" onclick="showScreen('moderacao')">
+            <span class="nav-icon">🔍</span>
+            <span>Revisar</span>
+            <span class="badge-new">3</span>
+        </div>
+    </nav>
+
+    <script>
+        // Dados
+        const musicas = [
+            { id: 1, titulo: "Passei por Aqui", autor: "Chico Xavier", regiao: "Distrito Federal", tags: ["#integracao", "#reencarnacao"], likes: 128, temVersao: true },
+            { id: 2, titulo: "Passei por Aqui", autor: "Chico Xavier", regiao: "Santa Catarina", tags: ["#integracao", "#mocidade"], likes: 95, temVersao: true },
+            { id: 3, titulo: "Vinhetas de Amor", autor: "Diversos", regiao: "Amazonas", tags: ["#infancia", "#esde"], likes: 234, temVersao: false },
+            { id: 4, titulo: "Bênção de Paz", autor: "Tradicional", regiao: "São Paulo", tags: ["#mediunidade", "#passe"], likes: 567, temVersao: false },
+        ];
+
+        window.onload = function() {
+            renderMusicGrid(musicas);
+            renderFavorites();
+        };
+
+        function showScreen(screenName) {
+            document.querySelectorAll('.screen').forEach(screen => screen.classList.remove('active'));
+            document.getElementById('screen-' + screenName).classList.add('active');
+            
+            document.querySelectorAll('.nav-item').forEach(item => item.classList.remove('active'));
+            if (screenName === 'feed') document.querySelectorAll('.nav-item')[0].classList.add('active');
+            if (screenName === 'upload') document.querySelectorAll('.nav-item')[1].classList.add('active');
+            if (screenName === 'profile') document.querySelectorAll('.nav-item')[2].classList.add('active');
+            if (screenName === 'moderacao') document.querySelectorAll('.nav-item')[3].classList.add('active');
+            
+            window.scrollTo(0, 0);
+        }
+
+        function renderMusicGrid(data) {
+            const grid = document.getElementById('musicGrid');
+            grid.innerHTML = data.map(musica => `
+                <div class="music-card" onclick="showScreen('detail')">
+                    <div class="card-header">
+                        <span class="card-region">${musica.regiao}</span>
+                        <h3 class="card-title">${musica.titulo}</h3>
+                        <div class="card-author">${musica.autor}</div>
+                    </div>
+                    <div class="card-body">
+                        <div class="card-tags">
+                            ${musica.tags.map(tag => `<span class="mini-tag">${tag}</span>`).join('')}
+                        </div>
+                        ${musica.temVersao ? '<span class="version-badge">🌎 Versões regionais</span>' : ''}
+                        <div class="card-stats">
+                            <span class="likes">❤️ ${musica.likes}</span>
+                            <span>▶️ Ouvir</span>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function renderFavorites() {
+            const favoritos = musicas.slice(0, 2);
+            document.getElementById('favoritesGrid').innerHTML = favoritos.map(musica => `
+                <div class="music-card" onclick="showScreen('detail')">
+                    <div class="card-header">
+                        <span class="card-region">${musica.regiao}</span>
+                        <h3 class="card-title">${musica.titulo}</h3>
+                    </div>
+                    <div class="card-body">
+                        <span class="likes">❤️ ${musica.likes}</span>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function filterMusic() {
+            const search = document.getElementById('searchInput').value.toLowerCase();
+            const filtered = musicas.filter(m => 
+                m.titulo.toLowerCase().includes(search) || 
+                m.regiao.toLowerCase().includes(search)
+            );
+            renderMusicGrid(filtered);
+        }
+
+        function toggleTag(element) {
+            element.classList.toggle('tag-ativa');
+        }
+
+        function showTab(tabName) {
+            document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+            document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+            document.getElementById('tab-' + tabName).classList.add('active');
+            event.target.classList.add('active');
+        }
+
+        function togglePlay(btn) {
+            btn.innerHTML = btn.innerHTML === '▶' ? '⏸' : '▶';
+        }
+
+        function toggleLike(btn) {
+            const current = btn.innerHTML.includes('❤️') ? '❤️' : '🤍';
+            const count = 128;
+            if (current === '❤️') {
+                btn.innerHTML = `🤍 ${count}`;
+                btn.style.background = 'var(--azul-espirita)';
+            } else {
+                btn.innerHTML = `❤️ ${count + 1}`;
+            }
+        }
+
+        function toggleSelect(el) {
+            el.classList.toggle('selected');
+        }
+
+        function submitMusic() {
+            alert('🎉 Enviado com sucesso!\n\n"A cultura espírita se fortalece quando compartilhamos."');
+            showScreen('feed');
+        }
+
+        function approveItem(btn) {
+            btn.closest('.moderacao-item').style.opacity = '0.5';
+            setTimeout(() => btn.closest('.moderacao-item').remove(), 300);
+        }
+
+        function rejectItem(btn) {
+            if (confirm('Rejeitar esta contribuição?')) {
+                btn.closest('.moderacao-item').style.background = '#ffebee';
+                setTimeout(() => btn.closest('.moderacao-item').remove(), 300);
+            }
+        }
+
+        // Search on input
+        document.getElementById('searchInput')?.addEventListener('input', function(e) {
+            if (e.target.value.length > 2) filterMusic();
+        });
+    </script>
+</body>
+</html>
